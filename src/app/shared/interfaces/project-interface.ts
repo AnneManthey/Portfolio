@@ -9,4 +9,5 @@ export interface ProjectInterface {
     about: string;
     github: string;
     link: string;
+    inProgress?: boolean;
 }

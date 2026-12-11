@@ -9,6 +9,9 @@
                 [attr.aria-label]="'Open details for ' + project.name">
                 <div class="project-name">
                     <p>{{project.name}}</p>
+                    @if (project.inProgress) {
+                    <span class="in-progress-badge">{{"PROJECTS.IN_PROGRESS" | translate }}</span>
+                    }
                     <img src="/assets/icons/pages/Arrow 1.png" alt="Arrow">
                 </div>
                 <div class="project-list-skills">

@@ -22,8 +22,43 @@ export class Projects {
   /** List of available projects shown in the portfolio. */
   projects: ProjectInterface[] = [
     {
-      name: "Join Issue Collector",
+      name: "Coderr",
       number: 1,
+      skills: [
+        {
+          src: "/assets/icons/pages/skills/Angular-g.png",
+          name: "Angular"
+        },
+        {
+          src: "/assets/icons/pages/skills/TypeScript-g.png",
+          name: "TypeScript"
+        },
+        {
+          src: "/assets/icons/pages/skills/CSS-g.png",
+          name: "SCSS"
+        },
+        {
+          src: "/assets/icons/pages/skills/Python.png",
+          name: "Python"
+        },
+        {
+          src: "/assets/icons/pages/skills/Django.png",
+          name: "Django"
+        },
+        {
+          src: "/assets/icons/pages/skills/Rest-Api.png",
+          name: "REST API"
+        }
+      ],
+      src: "assets/img/coderr.png",
+      about: "PROJECTS.DIALOG.CODERR",
+      github: "https://github.com/AnneManthey/Coderr",
+      link: "",
+      inProgress: true
+    },
+    {
+      name: "Join Issue Collector",
+      number: 2,
       skills: [
         {
           src: "/assets/icons/pages/skills/HTML-g.png",
@@ -57,7 +92,7 @@ export class Projects {
     },
     {
       name: "DA Bubble",
-      number: 2,
+      number: 3,
       skills: [
         {
           src: "/assets/icons/pages/skills/HTML-g.png",
@@ -85,32 +120,6 @@ export class Projects {
       about: "PROJECTS.DIALOG.DABUBBLE",
       github: "https://github.com/AnneManthey/DABubble",
       link: "https://dabubble.anne-manthey.de/",
-    },
-    {
-      name: "Pokedex",
-      number: 3,
-      skills: [
-        {
-          src: "/assets/icons/pages/skills/HTML-g.png",
-          name: "HTML"
-        },
-        {
-          src: "/assets/icons/pages/skills/CSS-g.png",
-          name: "CSS"
-        },
-        {
-          src: "/assets/icons/pages/skills/JavaScript-g.png",
-          name: "JavaScript"
-        },
-        {
-          src: "/assets/icons/pages/skills/Rest-Api.png",
-          name: "API"
-        }
-      ],
-      src: "assets/img/poke.png",
-      about: "PROJECTS.DIALOG.POKE",
-      github: "https://github.com/AnneManthey/Pokedex",
-      link: "https://pokedex.anne-manthey.de/"
     },
     {
       name: "El Pollo Loco",

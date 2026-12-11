@@ -68,6 +68,16 @@ dialog {
     padding-bottom: 1rem;
     padding-top: 1.5rem;
   }
+  .in-progress-note {
+    align-self: flex-start;
+    font-weight: bold;
+    color: var(--font-bg-green);
+    background-color: var(--bg-green-light);
+    border: 1px solid var(--font-bg-green);
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin-top: 8px;
+  }
   p {
     color: var(--font-light);
     font-family: 'Karla';

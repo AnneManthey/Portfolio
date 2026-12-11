@@ -8,6 +8,9 @@
     <section class="project-info">
       <h2>0{{currentProject.number}}</h2>
       <h1>{{ currentProject.name }}</h1>
+      @if (currentProject.inProgress) {
+      <p class="in-progress-note">{{"PROJECTS.IN_PROGRESS" | translate }}: {{"PROJECTS.IN_PROGRESS_NOTE" | translate }}</p>
+      }
       <h3>{{"PROJECTS.DIALOG.H" | translate }}</h3>
       <p>{{ currentProject.about | translate }}</p>
       <div class="project-info-skills">
@@ -29,10 +32,12 @@
         [attr.aria-label]="projectList?.name ? 'Open GitHub repository for ' + projectList.name : 'Open GitHub repository'">
         <div class="btn-arrow">Github <img src="/assets/icons/pages/Arrow Green.png" alt="Green Arrow"></div>
       </a>
-      <a [href]="projectList?.link || null" target="_blank" rel="noopener noreferrer"
+      @if (projectList?.link) {
+      <a [href]="projectList?.link" target="_blank" rel="noopener noreferrer"
         [attr.aria-label]="projectList?.name ? 'Open live demo for ' + projectList.name : 'Open live demo'">
         <div class="btn-arrow">LiveTest <img src="/assets/icons/pages/Arrow Green.png" alt="Green Arrow"></div>
       </a>
+      }
     </div>
     <button type="button" (click)="showNextProject()" [attr.aria-label]="'Show next project' ">
       <div class="btn-arrow">{{"PROJECTS.DIALOG.BTN" | translate }} <img src="/assets/icons/pages/Arrow Green.png" alt="Green Arrow">

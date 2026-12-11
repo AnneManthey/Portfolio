@@ -49,7 +49,7 @@ export class Skills {
     },
     {
       src: "/assets/icons/pages/skills/Rest-Api.png",
-      name: "API"
+      name: "REST API"
     },
     {
       src: "/assets/icons/pages/skills/Python.png",

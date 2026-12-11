@@ -83,6 +83,18 @@
   }
 }
 
+.in-progress-badge {
+  font-family: 'Karla';
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--font-bg-green);
+  background-color: var(--bg-green-light);
+  border: 1px solid var(--font-bg-green);
+  border-radius: 100px;
+  padding: 2px 12px;
+  white-space: nowrap;
+}
+
 .project-list-skills {
   display: flex;
   gap: 4px;
