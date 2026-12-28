@@ -1,0 +1,42 @@
+name: Deploy portfolio
+
+on:
+  push:
+    branches: [master]
+  # Allows starting a run by hand in the Actions tab
+  workflow_dispatch:
+
+# The job only needs to read the code
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # ci installs exactly the versions from package-lock.json
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Encrypted connection, plain FTP would send the password as clear text
+          protocol: ftps
+          # The trailing slash is required by the action
+          local-dir: ./dist/Portfolio/browser/
