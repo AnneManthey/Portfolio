@@ -30,7 +30,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      # The server sometimes drops the connection, so a failed upload gets a second try
       - name: Upload via FTPS
+        id: upload
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -40,3 +43,20 @@ jobs:
           protocol: ftps
           # The trailing slash is required by the action
           local-dir: ./dist/Portfolio/browser/
+          # Milliseconds, the default of 30000 was too short once
+          timeout: 120000
+
+      - name: Wait before retry
+        if: steps.upload.outcome == 'failure'
+        run: sleep 60
+
+      - name: Upload via FTPS (retry)
+        if: steps.upload.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/Portfolio/browser/
+          timeout: 120000
