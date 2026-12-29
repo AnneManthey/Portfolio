@@ -30,33 +30,24 @@ jobs:
       - name: Build
         run: npm run build
 
-      # The server sometimes drops the connection, so a failed upload gets a second try
-      - name: Upload via FTPS
-        id: upload
-        continue-on-error: true
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          # Encrypted connection, plain FTP would send the password as clear text
-          protocol: ftps
-          # The trailing slash is required by the action
-          local-dir: ./dist/Portfolio/browser/
-          # Milliseconds, the default of 30000 was too short once
-          timeout: 120000
+      # The deploy key and the known server key come from the repository secrets
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          install -m 600 /dev/null ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
 
-      - name: Wait before retry
-        if: steps.upload.outcome == 'failure'
-        run: sleep 60
-
-      - name: Upload via FTPS (retry)
-        if: steps.upload.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./dist/Portfolio/browser/
-          timeout: 120000
+      # The server has no rsync, so the build is streamed as a tar archive.
+      # Files that exist only on the server, such as contact.php, stay untouched.
+      - name: Upload via SSH
+        shell: bash # fails the step if either side of the pipe fails
+        env:
+          SSH_TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+        run: |
+          tar -C dist/Portfolio/browser -czf - . |
+            ssh -i ~/.ssh/deploy_key "$SSH_TARGET" \
+              "tar -xzf - --no-overwrite-dir -C anne-manthey.de/httpdocs"
