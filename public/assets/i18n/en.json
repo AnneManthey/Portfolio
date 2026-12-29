@@ -1,5 +1,6 @@
 {
   "HEADER": {
+    "LANGUAGE": "Show page in English",
     "NAV": {
       "ABOUT_ME": "About me",
       "SKILLS": "Skills",
@@ -48,6 +49,7 @@
   "REF": {
     "H": "What my colleagues say about me",
     "GITHUB": "GitHub profile of",
+    "SHOW": "Show reference by",
     "T1": "Working with Anne is simply a pleasure: she communicates transparently, keeps a cool head even during stressful project phases, and consistently delivers high-quality results. Whether it was concept design, component development, or code reviews, her input and technical expertise were fully dependable throughout our entire time at the Developer Akademie. I couldn't recommend her more highly!",
     "N1": "Maik Radke",
     "T2": "I had the opportunity to work with Anne on a group project (Join Kanban Board). She was always an incredibly pleasant person to communicate with and has a particular talent for keeping the bigger picture of a project in mind. I’m impressed by her ability to work with great attention to detail, take on challenges and overcome them while always remaining independent and solution-oriented. I also really valued working with Anne from a technical perspective, as she works carefully, thinks things through, and has an excellent sense of which solutions will meaningfully move the project forward. I would happily work with Anne again at any time and am very glad that we had the opportunity to work on this project together.",
@@ -61,7 +63,7 @@
     "H1.1":"together",
     "H2":"Got a problem to solve?",
     "P1":"I enjoy connecting with people, exploring new ideas, and finding creative solutions to interesting challenges. If you have a project, an opportunity, or a question, feel free to reach out — I would be happy to start a conversation.",
-    "P2":"Need a Frontend, Backend ot Fullstack developer?",
+    "P2":"Need a Frontend, Backend or Fullstack developer?",
     "P3":"Let's Talk!",
     "FORM":{
         "NAME":"What's your name?",
@@ -84,7 +86,10 @@
         "RECEIVED2":"I will reach out to you soon."
     }
   },
-  "FOOTER": "Legal Notice",
+  "FOOTER": {
+    "LEGAL": "Legal Notice",
+    "PRIVACY": "Privacy Policy"
+  },
   "LEGAL":{
     "HEAD":"Legal Notice",
     "H1":"Imprint",
@@ -148,7 +153,7 @@
     "B18":"Cookies",
     "P19":"Our website uses cookies. Cookies are small data packets and do not cause any damage to your device. They may be stored temporarily for the duration of a session or permanently until you delete them. Cookies may originate from us (first-party cookies) or from third-party companies (third-party cookies). Some cookies are technically necessary for certain website functions. Necessary cookies are stored on the basis of Art. 6 para. 1 lit. f GDPR. If consent has been requested, processing is based exclusively on that consent (Art. 6 para. 1 lit. a GDPR and Section 25 para. 1 TDDDG). Consent may be revoked at any time. You can configure your browser to inform you about the setting of cookies, allow cookies only in individual cases, exclude the acceptance of cookies in certain cases or in general, and activate automatic deletion when closing the browser.",
     "B19":"Contact Form",
-    "P20":"If you send us inquiries via the contact form, the information you provide, including the contact details you enter there, will be stored for the purpose of processing the inquiry and in case of follow-up questions. We do not pass on this data without your consent. Processing is based on Art. 6 para. 1 lit. b GDPR if your inquiry is related to the performance of a contract or is necessary for pre-contractual measures. In all other cases, processing is based on our legitimate interest in effectively processing the inquiries addressed to us (Art. 6 para. 1 lit. f GDPR) or on your consent if this has been requested. The data entered in the contact form will remain with us until you request deletion, revoke your consent, or the purpose for storing the data no longer applies.",
+    "P20":"If you send us inquiries via the contact form, the information you provide, including the contact details you enter there, will be stored for the purpose of processing the inquiry and in case of follow-up questions. Your message is delivered to us by email. We use the email service GMX (1&1 Mail & Media GmbH, Karlsruhe branch, Brauerstr. 48, 76135 Karlsruhe, Germany) to send it. It is received and stored in our mailbox at Proton Mail (Proton AG, Switzerland). Your name, your email address and the content of your message are transmitted to these providers. The European Commission has issued an adequacy decision for Switzerland. Further information can be found in the privacy policies of GMX (https://agb-server.gmx.net/datenschutz) and Proton (https://proton.me/legal/privacy). Beyond this, we do not pass on this data without your consent. Processing is based on Art. 6 para. 1 lit. b GDPR if your inquiry is related to the performance of a contract or is necessary for pre-contractual measures. In all other cases, processing is based on our legitimate interest in effectively processing the inquiries addressed to us (Art. 6 para. 1 lit. f GDPR) or on your consent if this has been requested. The data entered in the contact form will remain with us until you request deletion, revoke your consent, or the purpose for storing the data no longer applies.",
 
     "H5":"5. Plugins and Tools",
     "B20":"Google Fonts (Local Hosting)",

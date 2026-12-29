@@ -1,5 +1,6 @@
-import { Component, HostListener, signal } from '@angular/core';
+import { Component, DOCUMENT, HostListener, effect, inject, signal } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { Header } from './shared/header/header';
 import { Hero } from './pages/content/hero/hero';
 import { AboutMe } from './pages/content/about-me/about-me';
@@ -19,7 +20,17 @@ export class App {
   protected readonly title = signal('Portfolio');
   protected readonly cursorGlow = signal({ x: 0, y: 0 });
 
-  constructor(public readonly router: Router) {}
+  private readonly translate = inject(TranslateService);
+  private readonly document = inject(DOCUMENT);
+
+  /**
+   * Keeps the lang attribute in sync, so screen readers use the right pronunciation.
+   */
+  constructor(public readonly router: Router) {
+    effect(() => {
+      this.document.documentElement.lang = this.translate.currentLang() ?? 'de';
+    });
+  }
 
   @HostListener('document:mousemove', ['$event'])
   protected onMouseMove(event: MouseEvent): void {

@@ -86,17 +86,21 @@ dialog {
   }
   .project-info-skills {
     display: flex;
-    flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     padding-top: 2rem;
     gap: 1rem;
+  }
+  .project-info-skill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    color: var(--font-light);
+    font-family: 'Karla';
     img {
       width: 20px;
       height: 20px;
-    }
-    span {
-      color: var(--font-light);
-      font-family: 'Karla';
     }
   }
 }
@@ -226,13 +230,6 @@ dialog::-webkit-scrollbar-thumb {
       width: 350px;
       padding-top: 1rem;
     }
-  }
-
-  .project-info-skills {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    align-items: center;
   }
 
   .dialog-btn-wrapper {

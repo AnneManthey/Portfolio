@@ -161,16 +161,10 @@ export class Projects {
   }
 
   /**
-   * Handles the dialog close event.
-   * @param confirmed Indicates whether the user confirmed the action.
+   * Clears the selected project after the dialog was closed.
    */
-  onDialogClosed(confirmed: boolean): void {
+  onDialogClosed(): void {
     this.selectedProject = null;
-    if (confirmed) {
-      console.log('User hat auf Speichern geklickt!');
-    } else {
-      console.log('Dialog wurde abgebrochen.');
-    }
   }
 
   /**

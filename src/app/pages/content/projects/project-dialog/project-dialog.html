@@ -15,8 +15,10 @@
       <p>{{ currentProject.about | translate }}</p>
       <div class="project-info-skills">
         @for (skill of currentProject.skills; track $index) {
-        <img [src]="skill.src" [alt]="skill.name">
-        <span>{{ skill.name }}</span>
+        <span class="project-info-skill">
+          <img [src]="skill.src" alt="">
+          {{ skill.name }}
+        </span>
         }
       </div>
     </section>

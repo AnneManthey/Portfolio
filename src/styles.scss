@@ -27,6 +27,11 @@ app-footer {
     margin-top: auto;
 }
 
+:focus-visible {
+    outline: 2px solid var(--font-bg-green);
+    outline-offset: 3px;
+}
+
 .color-green{
     color: var(--font-bg-green);
 }

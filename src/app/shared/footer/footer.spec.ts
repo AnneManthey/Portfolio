@@ -19,4 +19,9 @@ describe('Footer', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should link to the legal notice and the privacy policy', () => {
+    const links = fixture.nativeElement.querySelectorAll('a.legal') as NodeListOf<HTMLAnchorElement>;
+    expect(Array.from(links, link => link.getAttribute('href'))).toEqual(['/legal-notice', '/privacy-policy']);
+  });
 });

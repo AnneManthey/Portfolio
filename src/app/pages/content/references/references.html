@@ -33,8 +33,9 @@
 
     <div class="dots-container">
       @for (item of refer; track $index; let i = $index) {
-      <span class="dot" [class.active]="i === currentIndex" (click)="goTo(i)">
-      </span>
+      <button type="button" class="dot" [class.active]="i === currentIndex" (click)="goTo(i)"
+        [attr.aria-current]="i === currentIndex" [attr.aria-label]="('REF.SHOW' | translate) + ' ' + (item.name | translate)">
+      </button>
       }
     </div>
 

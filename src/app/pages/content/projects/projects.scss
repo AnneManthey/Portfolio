@@ -34,6 +34,7 @@
   width: 70%;
   justify-content: space-between;
   align-items: center;
+  gap: 24px;
   padding: 40px 32px;
   transition: 0.5s ease;
   img {
@@ -97,8 +98,12 @@
 
 .project-list-skills {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 4px;
   p {
+    // Keeps each separator on the same line as its skill; only whole entries wrap.
+    white-space: nowrap;
     font-family: 'Karla';
     color: var(--font-light);
   }
@@ -157,6 +162,9 @@
     align-items: flex-start;
     gap: 1rem;
     padding: 20px 0px;
+  }
+  .project-list-skills {
+    justify-content: flex-start;
   }
   .project-btn-wrapper {
     &:hover {

@@ -42,13 +42,16 @@
   left: calc(100% + var(--text-gap));
 }
 
-.animated-btn:hover {
-  border: 1px solid var(--font-bg-green);
-  color: var(--font-bg-green);
-}
+// Touch devices keep the hover state after a tap, so the text would never stop moving.
+@media (hover: hover) {
+  .animated-btn:hover {
+    border: 1px solid var(--font-bg-green);
+    color: var(--font-bg-green);
+  }
 
-.animated-btn:hover .btn-text {
-  animation: smooth-loop 3s linear infinite;
+  .animated-btn:hover .btn-text {
+    animation: smooth-loop 3s linear infinite;
+  }
 }
 
 @keyframes smooth-loop {
@@ -100,17 +103,26 @@ input.check-toggle-round-flat:checked ~ .on {
   color: var(--font-bg-green);
 }
 
+// Invisible but still focusable, so the switch works with the keyboard.
 .check-toggle {
   position: absolute;
-  margin-left: -9999px;
-  visibility: hidden;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.check-toggle:focus-visible + label {
+  outline: 2px solid var(--font-light);
+  outline-offset: 3px;
 }
 
 .check-toggle + label {
   display: block;
   position: relative;
   cursor: pointer;
-  outline: none;
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;

@@ -19,6 +19,7 @@
 .skills-text {
   width: 50%;
   h2 {
+    color: var(--font-bg-green);
     padding-bottom: 1.5rem;
   }
   h3 {
@@ -27,6 +28,8 @@
     font-size: 4rem;
     font-weight: bold;
     letter-spacing: -3%;
+    line-height: 110%;
+    padding-bottom: 1.5rem;
   }
 }
 
@@ -130,7 +133,6 @@
     width: 400px;
     h3 {
       font-size: 3rem;
-      padding-bottom: 20px;
     }
   }
   .skills-text-box {
@@ -152,7 +154,7 @@
   .skills-text-box {
     height: auto;
     padding: 16px;
-    h2 {
+    h3 {
       font-size: 2.5rem;
     }
   }
